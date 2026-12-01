@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="112" viewBox="0 0 520 112" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Rakesh Barik</title>
+  <desc id="desc">A modern blue geometric RB monogram followed by the name Rakesh Barik.</desc>
+  <defs>
+    <linearGradient id="markGradient" x1="10" y1="8" x2="98" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="letterGradient" x1="27" y1="25" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="4" y="4" width="104" height="104" rx="27" fill="#0F2342"/>
+    <path d="M27 23H54.5C70.24 23 80 31.17 80 43.4C80 52.05 75.02 58.11 66.46 60.69C76.06 62.67 82 69.23 82 79.03C82 92.2 71.54 100 54.9 100H27V23Z" fill="url(#markGradient)" opacity=".22"/>
+    <path d="M30 25H53.8C67.06 25 74.5 31.33 74.5 42.1C74.5 50.23 69.9 55.62 61.83 57.75C71.55 59.53 77 65.62 77 75.1C77 87.2 67.7 94 53.5 94H30V25Z" stroke="url(#letterGradient)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M34 58H55.2C69.3 58 77 64.22 77 75.1C77 87.2 67.7 94 53.5 94H34V58Z" fill="#0F2342" stroke="url(#letterGradient)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M34 58L72 94" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="83.5" cy="27.5" r="5.5" fill="#93C5FD"/>
+  </g>
+  <g fill="#0F2342">
+    <text x="132" y="58" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="750" letter-spacing="-1.15">Rakesh Barik</text>
+    <text x="134" y="83" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="650" letter-spacing="3.1" fill="#64748B">SOFTWARE DEVELOPER</text>
+  </g>
+</svg>

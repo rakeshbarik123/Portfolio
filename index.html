@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rakesh Barik | Student &amp; Aspiring Software Engineer</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Rakesh Barik — student and aspiring software engineer focused on web development, programming, and building practical digital applications."
+  />
+  <meta name="author" content="Rakesh Barik" />
+  <meta name="theme-color" content="#0A1526" id="meta-theme-color" />
+
+  <!-- Canonical URL (update with your final GitHub Pages or custom domain URL) -->
+  <link rel="canonical" href="https://rakeshbarik123.github.io/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rakesh Barik" />
+  <meta property="og:title" content="Rakesh Barik | Student &amp; Aspiring Software Engineer" />
+  <meta
+    property="og:description"
+    content="Explore the personal portfolio of Rakesh Barik, a student and aspiring software engineer interested in web development, technology and building digital projects."
+  />
+  <meta property="og:url" content="https://rakeshbarik123.github.io/" />
+  <meta property="og:image" content="assets/images/profile.png" />
+  <meta property="og:image:alt" content="Rakesh Barik — Student &amp; Aspiring Software Engineer" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rakesh Barik | Student &amp; Aspiring Software Engineer" />
+  <meta
+    name="twitter:description"
+    content="Explore the personal portfolio of Rakesh Barik, a student and aspiring software engineer interested in web development, technology and building digital projects."
+  />
+  <meta name="twitter:image" content="assets/images/profile.png" />
+  <meta name="twitter:image:alt" content="Rakesh Barik — Student &amp; Aspiring Software Engineer" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/rakesh-barik-mark.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/rakesh-barik-mark.svg" />
+
+  <!-- Optional Google Fonts (graceful system font fallbacks included in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on initial load -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('rb-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Skip to main content for keyboard accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Full-Page Antigravity Particle Field (background canvas, native cursor preserved) -->
+  <canvas class="antigravity-particles" id="antigravity-particles" aria-hidden="true"></canvas>
+
+  <!-- Scroll Reading Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="Rakesh Barik Home">
+        <img
+          src="assets/icons/rakesh-barik-logo.svg"
+          alt="Rakesh Barik"
+          class="brand-logo-img"
+          height="36"
+          decoding="async"
+        />
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#interests" class="nav-link" data-section="interests">Interests</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          aria-pressed="true"
+          title="Switch between dark and light mode"
+        >
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Compact Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-nav-link" data-section="home">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education" class="mobile-nav-link" data-section="education">Education</a></li>
+        <li><a href="#interests" class="mobile-nav-link" data-section="interests">Interests</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO / HOMEPAGE -->
+    <section id="home" class="hero-section">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-grid"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal-item">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Learning, building &amp; exploring.</span>
+          </div>
+
+          <p class="hero-tagline reveal-item">Curious Mind. Creative Builder. Future Software Engineer.</p>
+
+          <h1 class="hero-title reveal-item">
+            Hi, I'm <span class="gradient-text">Rakesh Barik</span>.
+          </h1>
+
+          <p class="hero-subtitle reveal-item">
+            <span class="sr-only">Student &amp; Aspiring Software Engineer</span>
+            <span class="typing-wrapper" aria-hidden="true">
+              <span class="typing-text" id="hero-typing-text">Student &amp; Aspiring Software Engineer</span><span class="typing-caret"></span>
+            </span>
+          </p>
+
+          <p class="hero-description reveal-item">
+            Focused on building fast, accessible web applications and sharpening core engineering fundamentals while preparing for JEE Main 2027.
+          </p>
+
+          <div class="hero-cta-group reveal-item">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Projects</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href="assets/documents/resume.pdf"
+              download="Rakesh_Barik_Resume.pdf"
+              class="btn btn-secondary js-resume-download"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+
+          <div class="hero-socials reveal-item">
+            <a
+              href="https://github.com/rakeshbarik123"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+              data-profile-link="github"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="mailto:barikrakesh310@gmail.com" class="social-chip" data-profile-link="email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>barikrakesh310@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-item">
+          <div class="portrait-wrapper">
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img
+                src="assets/images/profile.png"
+                alt="Portrait of Rakesh Barik, student and aspiring software engineer"
+                class="portrait-img"
+                id="profile-photo"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <!-- Graceful fallback if image fails to load -->
+              <div class="portrait-fallback" id="portrait-fallback" hidden>
+                <span class="fallback-initials">RB</span>
+                <span class="fallback-caption">Rakesh Barik</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>West Bengal, India</span>
+            </div>
+
+            <div class="floating-badge badge-focus">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>Web &amp; Software Dev</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span class="scroll-label">Scroll</span>
+      </a>
+    </section>
+
+    <!-- SECTION 2: ABOUT ME -->
+    <section id="about" class="section section-about">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-eyebrow">01 / About Me</span>
+          <h2 class="section-title">Building foundations in code &amp; engineering.</h2>
+        </div>
+
+        <div class="about-bento">
+          <article class="about-narrative-card reveal-item">
+            <div class="card-accent-bar" aria-hidden="true"></div>
+            <h3>Who I Am</h3>
+            <p>
+              I'm <strong>Rakesh Barik</strong>, a student and aspiring software engineer based in Purba Medinipur, West Bengal, India. I focus on web development, programming fundamentals, and designing practical applications that solve everyday problems cleanly.
+            </p>
+            <p>
+              Having completed Class 12 in the Science stream in 2026, I am currently preparing for <strong>JEE Main 2027</strong> while dedicating consistent time to software engineering, modern frontend development, and C/C++ programming.
+            </p>
+            <p class="about-mindset">
+              I learn best by building—turning concepts into working browser tools, writing maintainable code, and steadily expanding my technical foundation.
+            </p>
+          </article>
+
+          <div class="about-facts-grid">
+            <div class="fact-card reveal-item">
+              <span class="fact-label">Education</span>
+              <span class="fact-value">Class 12 Graduate</span>
+              <span class="fact-note">Science Stream, 2026</span>
+            </div>
+            <div class="fact-card reveal-item">
+              <span class="fact-label">Location</span>
+              <span class="fact-value">West Bengal, India</span>
+              <span class="fact-note">Purba Medinipur</span>
+            </div>
+            <div class="fact-card reveal-item">
+              <span class="fact-label">Current Focus</span>
+              <span class="fact-value">JEE Main 2027</span>
+              <span class="fact-note">Preparation &amp; Engineering</span>
+            </div>
+            <div class="fact-card reveal-item">
+              <span class="fact-label">Primary Interest</span>
+              <span class="fact-value">Software &amp; Web Dev</span>
+              <span class="fact-note">Practical Web Applications</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TECHNICAL SKILLS -->
+    <section id="skills" class="section section-skills">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-eyebrow">02 / Technical Skills</span>
+          <h2 class="section-title">Tools I build with &amp; technologies I'm exploring.</h2>
+          <p class="section-subtitle">
+            Organized honestly by hands-on experience, active learning, and areas of curiosity.
+          </p>
+        </div>
+
+        <div class="skills-tiers">
+          <!-- Tier 1: Confident With -->
+          <div class="skill-group reveal-item">
+            <div class="skill-group-header">
+              <div class="skill-group-title-wrap">
+                <span class="tier-badge tier-confident">Confident With</span>
+                <h3>Core Web Foundations</h3>
+              </div>
+              <p class="skill-group-desc">Technologies I actively use to design and build functional web projects.</p>
+            </div>
+            <div class="skill-cards-grid">
+              <div class="skill-card">
+                <div class="skill-icon icon-html" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"></path>
+                    <path d="M8 8h8l-.5 4H9l.3 3 2.7.8 2.7-.8.2-2"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">HTML5</span>
+                  <span class="skill-tag">Semantic Markup</span>
+                </div>
+              </div>
+
+              <div class="skill-card">
+                <div class="skill-icon icon-css" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"></path>
+                    <path d="M8 8h8l-.5 3.5H9.5l5 1.5-.3 2.5-2.2.7-2.2-.7"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">CSS3</span>
+                  <span class="skill-tag">Responsive Layouts</span>
+                </div>
+              </div>
+
+              <div class="skill-card">
+                <div class="skill-icon icon-js" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <path d="M10 15.5c0 1-.6 1.5-1.5 1.5S7 16.5 7 15.5M14 13.5c0-.8.7-1.5 1.5-1.5.9 0 1.5.5 1.5 1.2 0 1.4-3 1.1-3 2.5 0 .7.6 1.3 1.5 1.3s1.5-.5 1.5-1.2"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">JavaScript</span>
+                  <span class="skill-tag">DOM &amp; Logic (ES6+)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2: Currently Learning -->
+          <div class="skill-group reveal-item">
+            <div class="skill-group-header">
+              <div class="skill-group-title-wrap">
+                <span class="tier-badge tier-learning">Currently Learning</span>
+                <h3>Expanding My Stack</h3>
+              </div>
+              <p class="skill-group-desc">Languages, frameworks, and developer tools I am actively studying and practicing.</p>
+            </div>
+            <div class="skill-cards-grid">
+              <div class="skill-card">
+                <div class="skill-icon icon-react" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="12" cy="12" r="2"></circle>
+                    <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">React</span>
+                  <span class="skill-tag">Learning</span>
+                </div>
+              </div>
+
+              <div class="skill-card">
+                <div class="skill-icon icon-c" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                    <path d="M15 9.5a4 4 0 1 0 0 5"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">C</span>
+                  <span class="skill-tag">Learning</span>
+                </div>
+              </div>
+
+              <div class="skill-card">
+                <div class="skill-icon icon-cpp" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                    <path d="M10.5 9.5a3 3 0 1 0 0 5M14 12h3M15.5 10.5v3"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">C++</span>
+                  <span class="skill-tag">Learning</span>
+                </div>
+              </div>
+
+              <div class="skill-card">
+                <div class="skill-icon icon-git" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="6" cy="6" r="2.5"></circle>
+                    <circle cx="18" cy="8" r="2.5"></circle>
+                    <circle cx="6" cy="18" r="2.5"></circle>
+                    <path d="M6 8.5v7M8.5 6H13a3 3 0 0 1 3 3v0"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">Git</span>
+                  <span class="skill-tag">Version Control</span>
+                </div>
+              </div>
+
+              <div class="skill-card">
+                <div class="skill-icon icon-github" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">GitHub</span>
+                  <span class="skill-tag">Code Hosting</span>
+                </div>
+              </div>
+
+              <div class="skill-card">
+                <div class="skill-icon icon-firebase" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M5 17L8 4l4 7 4-4 3 10-7 4-7-4z"></path>
+                  </svg>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">Firebase</span>
+                  <span class="skill-tag">Learning</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3: Other Technological Interests -->
+          <div class="skill-group reveal-item">
+            <div class="skill-group-header">
+              <div class="skill-group-title-wrap">
+                <span class="tier-badge tier-exploring">Exploring &amp; Interests</span>
+                <h3>Areas of Curiosity</h3>
+              </div>
+              <p class="skill-group-desc">Domains and platforms I'm exploring as I plan future projects.</p>
+            </div>
+            <div class="interest-pills-wrap">
+              <span class="tech-pill">Web Development</span>
+              <span class="tech-pill">App Development</span>
+              <span class="tech-pill">Android Development</span>
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Progressive Web Applications (PWA)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FEATURED PROJECTS -->
+    <section id="projects" class="section section-projects">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-eyebrow">03 / Featured Projects</span>
+          <h2 class="section-title">Practical web apps built from scratch.</h2>
+          <p class="section-subtitle">
+            Real browser-based tools designed for clarity, responsiveness, and everyday utility.
+          </p>
+        </div>
+
+        <!-- Projects are dynamically rendered from js/projects.js for easy maintenance -->
+        <div class="projects-grid" id="projects-grid">
+          <noscript>
+            <p>Please enable JavaScript to view the interactive project cards.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATION & LEARNING JOURNEY -->
+    <section id="education" class="section section-education">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-eyebrow">04 / Education &amp; Journey</span>
+          <h2 class="section-title">Academic milestones &amp; self-driven learning.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2026</span>
+              <h3>Completed Class 12 (Science Stream)</h3>
+              <p>
+                Graduated from Class 12 in the Science stream, building a strong analytical foundation in mathematics, physics, and problem-solving.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2026 – 2027</span>
+              <h3>Preparing for JEE Main 2027</h3>
+              <p>
+                Currently focused on structured preparation for JEE Main 2027 while balancing consistent technical self-study.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal-item">
+            <div class="timeline-marker marker-active" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">Ongoing</span>
+              <h3>Software Engineering &amp; Personal Projects</h3>
+              <p>
+                Exploring software engineering concepts, learning programming languages like C, C++, and React, and building practical web applications.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERESTS & SECTION 7: LANGUAGES -->
+    <section id="interests" class="section section-interests">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-eyebrow">05 / Interests &amp; Languages</span>
+          <h2 class="section-title">What drives my curiosity.</h2>
+        </div>
+
+        <div class="interests-grid">
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Software Engineering</h3>
+          </div>
+
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3>Web Development</h3>
+          </div>
+
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Application Development</h3>
+          </div>
+
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"></path>
+              </svg>
+            </div>
+            <h3>Technology Exploration</h3>
+          </div>
+
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3>Building Productivity Tools</h3>
+          </div>
+
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m7 9 3 3-3 3M13 15h4"></path>
+              </svg>
+            </div>
+            <h3>Programming</h3>
+          </div>
+
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"></path>
+              </svg>
+            </div>
+            <h3>Problem Solving</h3>
+          </div>
+
+          <div class="interest-card reveal-item">
+            <div class="interest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h3>Learning New Technologies</h3>
+          </div>
+        </div>
+
+        <!-- SECTION 7: LANGUAGES -->
+        <div class="languages-bar reveal-item">
+          <div class="languages-label">
+            <span class="section-eyebrow">Languages Spoken</span>
+            <p>Communicating across regional &amp; global communities</p>
+          </div>
+          <ul class="language-tags" aria-label="Languages">
+            <li class="language-tag">English</li>
+            <li class="language-tag">Bengali</li>
+            <li class="language-tag">Hindi</li>
+            <li class="language-tag">Odia</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: CONTACT ME -->
+    <section id="contact" class="section section-contact">
+      <div class="container">
+        <!-- Modern Contact Hero -->
+        <div class="contact-hero">
+          <div class="contact-hero-copy reveal-item">
+            <span class="section-eyebrow">06 / Contact</span>
+            <h2 class="contact-hero-title">
+              Let's Build <span class="gradient-text">Something Together</span>.
+            </h2>
+            <p class="contact-hero-lead">
+              I'm always open to discussing new ideas, web projects, software engineering, or learning opportunities. Feel free to reach out directly.
+            </p>
+            <div class="contact-location-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Purba Medinipur, West Bengal, India</span>
+            </div>
+          </div>
+
+          <div class="contact-visual-accent reveal-item" aria-hidden="true">
+            <div class="contact-orbit orbit-outer"></div>
+            <div class="contact-orbit orbit-inner"></div>
+            <div class="contact-node-core">
+              <img
+                src="assets/icons/rakesh-barik-mark.svg"
+                alt="Rakesh Barik mark"
+                class="contact-node-logo"
+                width="46"
+                height="46"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Method Cards -->
+        <div class="contact-methods-grid">
+          <a
+            href="mailto:barikrakesh310@gmail.com"
+            class="contact-method-card reveal-item"
+          >
+            <div class="contact-method-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div class="contact-method-body">
+              <h3>Email</h3>
+              <p class="contact-method-sub">barikrakesh310@gmail.com — Direct inquiries, feedback, or project conversations.</p>
+            </div>
+            <div class="contact-method-action">
+              <span>Send Email</span>
+              <svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+          <a
+            href="https://github.com/rakeshbarik123"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-method-card reveal-item"
+          >
+            <div class="contact-method-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <div class="contact-method-body">
+              <h3>GitHub</h3>
+              <p class="contact-method-sub">@rakeshbarik123 — Explore my repositories, source code, and web projects.</p>
+            </div>
+            <div class="contact-method-action">
+              <span>Visit GitHub</span>
+              <svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- Closing Contact CTA -->
+        <div class="contact-cta-box reveal-item">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-cta-copy">
+            <h3>Have an idea or a project in mind?</h3>
+            <p>Let's connect and explore what we can create together.</p>
+          </div>
+          <div class="contact-cta-actions">
+            <a href="mailto:barikrakesh310@gmail.com" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>Email Me</span>
+            </a>
+            <a
+              href="assets/documents/resume.pdf"
+              download="Rakesh_Barik_Resume.pdf"
+              class="btn btn-secondary js-resume-download"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 9: MODERN FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand-logo" aria-label="Rakesh Barik Home">
+            <img
+              src="assets/icons/rakesh-barik-logo.svg"
+              alt="Rakesh Barik"
+              class="brand-logo-img"
+              height="36"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <p class="footer-tagline">
+            Student &amp; Aspiring Software Engineer — Curious Mind. Creative Builder. Future Software Engineer.
+          </p>
+        </div>
+
+        <nav class="footer-nav-col" aria-label="Footer Navigation">
+          <span class="footer-col-label">Navigation</span>
+          <div class="footer-nav-list">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#interests">Interests</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+
+        <div class="footer-connect-col">
+          <span class="footer-col-label">Connect</span>
+          <div class="footer-links">
+            <a
+              href="https://github.com/rakeshbarik123"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-icon-link"
+              aria-label="GitHub Profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </a>
+            <a
+              href="mailto:barikrakesh310@gmail.com"
+              class="footer-icon-link"
+              aria-label="Send Email to Rakesh Barik"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="back-to-top"
+              id="back-to-top"
+              aria-label="Back to top"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5M5 12l7-7 7 7"></path>
+              </svg>
+              <span>Top</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> Rakesh Barik. All rights reserved.</p>
+        <p class="footer-note">Designed and built with curiosity, creativity and a passion for technology.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification for user feedback (e.g. missing local resume file) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (order matters: data -> theme -> cursor -> main) -->
+  <script src="js/projects.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

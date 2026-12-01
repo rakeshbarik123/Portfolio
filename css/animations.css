@@ -1,0 +1,340 @@
+/* ==========================================================================
+   ANIMATIONS & SCROLL REVEALS
+   Performance-friendly, GPU-composited, and reduced-motion aware
+   ========================================================================== */
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes scrollWheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(59, 130, 246, 0.06);
+  }
+}
+
+.status-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.scroll-wheel {
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+
+.badge-location {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.badge-focus {
+  animation: floatSlow 6.2s ease-in-out 0.8s infinite;
+}
+
+/* Scroll Reveal (bidirectional, staggered, using independent `translate` so `transform` stays free for 3D tilt) */
+.js-reveal-ready .reveal-item {
+  opacity: 0;
+  translate: 0 22px;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms),
+              translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+  will-change: opacity, translate;
+}
+
+.js-reveal-ready .reveal-item.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ==========================================================================
+   PREMIUM CARD MICRO-ANIMATIONS
+   Interactive 3D Tilt, Animated Blue Border Glow, Light Sweep & Elevation
+   ========================================================================== */
+
+.interactive-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+
+.interactive-card.is-tilting {
+  transition: transform 0.08s linear,
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+
+/* Ensure card content stays above light sweep while preserving absolute decorative layers */
+.interactive-card > :not(.card-accent-bar):not(.contact-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. Animated Blue Border Glow (cursor-tracked radial gradient mask) */
+.interactive-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.72),
+    rgba(96, 165, 250, 0.22) 45%,
+    transparent 75%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.3s ease;
+}
+
+[data-theme="light"] .interactive-card::before {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 99, 235, 0.65),
+    rgba(59, 130, 246, 0.18) 45%,
+    transparent 75%
+  );
+}
+
+.interactive-card:hover::before {
+  opacity: 1;
+}
+
+/* 2. Subtle Diagonal Light Sweep */
+.interactive-card::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: -60%;
+  width: 48%;
+  height: 170%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    rgba(96, 165, 250, 0.11) 50%,
+    rgba(255, 255, 255, 0.05) 62%,
+    transparent 100%
+  );
+  transform: translateX(-120%) rotate(12deg);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+[data-theme="light"] .interactive-card::after {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 38%,
+    rgba(59, 130, 246, 0.1) 50%,
+    rgba(255, 255, 255, 0.22) 62%,
+    transparent 100%
+  );
+}
+
+.interactive-card:hover::after {
+  opacity: 1;
+  transform: translateX(340%) rotate(12deg);
+}
+
+/* 3. Differentiated Elevation & Icon Micro-Interactions */
+.fact-card:hover,
+.skill-card:hover,
+.interest-card:hover {
+  --lift: -5px;
+  box-shadow: var(--shadow-md);
+}
+
+.project-card:hover {
+  --lift: -6px;
+  box-shadow: var(--shadow-lg);
+}
+
+.contact-method-card:hover {
+  --lift: -5px;
+  box-shadow: var(--shadow-md);
+}
+
+.timeline-content:hover {
+  --lift: -3px;
+  box-shadow: var(--shadow-md);
+}
+
+.about-narrative-card:hover,
+.skill-group:hover,
+.languages-bar:hover,
+.contact-cta-box:hover {
+  --lift: -2px;
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-orbit.orbit-outer {
+  animation: orbitSpinSlow 28s linear infinite;
+}
+
+.skill-icon,
+.interest-icon {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.skill-card:hover .skill-icon,
+.interest-card:hover .interest-icon {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--border-accent);
+}
+
+/* Subtle decorative float on active timeline marker */
+.timeline-marker.marker-active {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+/* Disable 3D tilt & sweep on coarse pointer (touch) devices */
+@media (pointer: coarse) {
+  .interactive-card {
+    transform: none !important;
+  }
+
+  .interactive-card::before,
+  .interactive-card::after {
+    display: none !important;
+  }
+}
+
+/* Smooth Image Reveal inside Portrait & Project Cards */
+.js-reveal-ready .portrait-frame,
+.js-reveal-ready .project-media {
+  overflow: hidden;
+}
+
+.js-reveal-ready .reveal-item .portrait-img,
+.js-reveal-ready .reveal-item .project-screenshot {
+  transform: scale(1.04);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.js-reveal-ready .reveal-item.is-visible .portrait-img,
+.js-reveal-ready .reveal-item.is-visible .project-screenshot {
+  transform: scale(1);
+}
+
+.js-reveal-ready .project-card.is-visible:hover .project-screenshot {
+  transform: scale(1.03);
+  transition-delay: 0ms;
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typing-caret {
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+
+/* Word-by-word Heading Reveal */
+.js-reveal-ready .word-reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0ms),
+              transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0ms);
+}
+
+.js-reveal-ready .is-visible .word-reveal-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .status-dot,
+  .scroll-wheel,
+  .badge-location,
+  .badge-focus,
+  .typing-caret,
+  .contact-orbit.orbit-outer {
+    animation: none !important;
+  }
+
+  .typing-caret {
+    display: none !important;
+  }
+
+  .js-reveal-ready .reveal-item,
+  .js-reveal-ready .word-reveal-word {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .interactive-card,
+  .interactive-card::before,
+  .interactive-card::after {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .interactive-card::before,
+  .interactive-card::after {
+    display: none !important;
+  }
+
+  .antigravity-particles,
+  .scroll-progress {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
